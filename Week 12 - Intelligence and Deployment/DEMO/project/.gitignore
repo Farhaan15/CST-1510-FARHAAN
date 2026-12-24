@@ -1,0 +1,12 @@
+# private: never upload these
+.env
+.streamlit/secrets.toml
+DATA/*.db
+DATA/*.db-journal
+DATA/users.txt
+
+# not needed on GitHub
+DATA/earthquakes_raw.csv
+.venv/
+__pycache__/
+.pytest_cache/
