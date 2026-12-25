@@ -51,6 +51,14 @@ def build_data_summary(df, sample_rows=5):
         lines.append(df.nlargest(5, "velocity_km_s")[show].to_string(index=False))
         lines.append("Potentially hazardous asteroids:")
         lines.append(df[df["hazardous"] == 1][show].to_string(index=False))
+# The same idea for the cybersecurity data
+    if "cve_id" in df.columns:
+        show = ["cve_id", "software", "date", "severity", "score"]
+        lines.append("Each row is a security flaw (a weakness), not an attack. Scores go from 0 to 10.")
+        lines.append("10 most serious flaws:")
+        lines.append(df.nlargest(10, "score")[show].to_string(index=False))
+        lines.append("Critical flaws per software:")
+        lines.append(df[df["critical"] == 1]["software"].value_counts().to_string())
     lines.append(f"First {sample_rows} rows:")
     lines.append(df.head(sample_rows).to_string(index=False))
     return "\n".join(lines)

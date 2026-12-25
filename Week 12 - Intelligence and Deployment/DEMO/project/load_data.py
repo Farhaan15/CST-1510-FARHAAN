@@ -25,6 +25,13 @@ if __name__ == "__main__":
     else:
         print("DATA/raw.csv not found - run fetch_data.py first.")
 
+    csv_file = DATA_FOLDER / "cybersecurity.csv"
+    if csv_file.exists():
+        load_csv(conn, csv_file, "cybersecurity")
+        print(f"Loaded {count_records(conn, 'cybersecurity')} rows into the cybersecurity table.")
+    else:
+        print("DATA/cybersecurity.csv not found - run fetch_data.py first.")
+
     moved = migrate_users_file(conn, DATA_FOLDER / "users.txt")
     print(f"Moved {moved} user(s) from users.txt into the users table.")
     conn.close()
