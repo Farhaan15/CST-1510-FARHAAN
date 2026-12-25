@@ -18,12 +18,13 @@ init_session()
 conn = connect_database()
 create_user_table(conn)
 load_csv_if_missing(conn, DB_PATH.parent / "raw.csv")
+load_csv_if_missing(conn, DB_PATH.parent / "cybersecurity.csv", "cybersecurity")
 
 st.title("CST1510 Data App")
 
 if st.session_state["logged_in"]:
     st.success(f"You are logged in as {st.session_state['username']}.")
-    st.write("Use the menu on the left: **Data**, **Dashboard**, **Manage** and **Ask AI**.")
+    st.write("Use the menu on the left to open **Data Science** or **Cybersecurity**.")
     if st.button("Log out"):
         log_out()
         st.rerun()
